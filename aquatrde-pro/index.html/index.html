@@ -1,0 +1,262 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AquaTrade Pro - Advanced AI Trading Platform</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <!-- Animated Water Background -->
+    <div class="water-bg" id="waterBackground"></div>
+
+    <!-- Main App Container -->
+    <div class="app-container">
+        <!-- Header -->
+        <header class="header">
+            <div class="logo">
+                <div class="logo-icon">💧</div>
+                <div class="logo-text">AquaTrade Pro</div>
+            </div>
+            
+            <nav class="nav-menu">
+                <a href="#" class="nav-item active"><i class="fas fa-home"></i> Dashboard</a>
+                <a href="#" class="nav-item"><i class="fas fa-chart-line"></i> Markets</a>
+                <a href="#" class="nav-item"><i class="fas fa-wallet"></i> Portfolio</a>
+                <a href="#" class="nav-item"><i class="fas fa-robot"></i> AI Analysis</a>
+                <a href="#" class="nav-item"><i class="fas fa-users"></i> Community</a>
+                <a href="#" class="nav-item"><i class="fas fa-graduation-cap"></i> Learn</a>
+            </nav>
+            
+            <div class="user-actions">
+                <button class="btn btn-outline" id="loginBtn"><i class="fas fa-sign-in-alt"></i> Sign In</button>
+                <button class="btn btn-primary" id="registerBtn"><i class="fas fa-user-plus"></i> Register</button>
+            </div>
+        </header>
+
+        <!-- Price Ticker -->
+        <div class="ticker">
+            <div class="ticker-container" id="tickerContainer"></div>
+        </div>
+
+        <!-- Main Dashboard -->
+        <div class="dashboard">
+            <!-- Main Content -->
+            <div class="main-content">
+                <!-- Market Overview -->
+                <div class="card">
+                    <div class="card-header">
+                        <h2 class="card-title">Market Overview</h2>
+                        <div class="chart-controls">
+                            <button class="timeframe-btn active">1H</button>
+                            <button class="timeframe-btn">4H</button>
+                            <button class="timeframe-btn">1D</button>
+                            <button class="timeframe-btn">1W</button>
+                        </div>
+                    </div>
+                    
+                    <div class="chart-container">
+                        <div class="chart-placeholder">
+                            <i class="fas fa-chart-line" style="font-size: 64px; margin-bottom: 20px; opacity: 0.5;"></i>
+                            <p>Live Market Chart</p>
+                            <p style="font-size: 14px; margin-top: 10px;">Interactive trading chart would appear here</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- AI Analysis Section -->
+                <div class="card">
+                    <div class="card-header">
+                        <h2 class="card-title">AI-Powered Analysis</h2>
+                    </div>
+                    
+                    <div class="upload-area" id="uploadArea">
+                        <div class="upload-icon">
+                            <i class="fas fa-cloud-upload-alt"></i>
+                        </div>
+                        <h3>Upload Trading Chart</h3>
+                        <p>Drag & drop your chart screenshot or click to browse</p>
+                        <input type="file" id="fileInput" accept="image/*" style="display: none;">
+                    </div>
+                    
+                    <div class="analysis-grid">
+                        <div class="analysis-card">
+                            <div class="analysis-label">Market Sentiment</div>
+                            <div class="analysis-value" id="sentimentValue">72% Bullish</div>
+                            <div class="analysis-desc">Based on 250+ indicators</div>
+                        </div>
+                        <div class="analysis-card">
+                            <div class="analysis-label">Risk Level</div>
+                            <div class="analysis-value" id="riskValue">Medium</div>
+                            <div class="analysis-desc">Adjusted for volatility</div>
+                        </div>
+                        <div class="analysis-card">
+                            <div class="analysis-label">Confidence</div>
+                            <div class="analysis-value" id="confidenceValue">88%</div>
+                            <div class="analysis-desc">Pattern recognition accuracy</div>
+                        </div>
+                        <div class="analysis-card">
+                            <div class="analysis-label">Timeframe</div>
+                            <div class="analysis-value" id="timeframeValue">4H-1D</div>
+                            <div class="analysis-desc">Optimal trading window</div>
+                        </div>
+                    </div>
+                    
+                    <button class="btn btn-primary" style="width: 100%; margin-top: 20px;" id="analyzeBtn">
+                        <i class="fas fa-robot"></i> Run Advanced AI Analysis
+                    </button>
+                </div>
+
+                <!-- Educational Resources -->
+                <div class="card">
+                    <div class="card-header">
+                        <h2 class="card-title">Learning Resources</h2>
+                    </div>
+                    
+                    <div class="edu-grid">
+                        <div class="edu-card">
+                            <div class="edu-icon"><i class="fas fa-book-open"></i></div>
+                            <h3>Trading Basics</h3>
+                            <p>Learn fundamental concepts and terminology</p>
+                        </div>
+                        <div class="edu-card">
+                            <div class="edu-icon"><i class="fas fa-chart-bar"></i></div>
+                            <h3>Technical Analysis</h3>
+                            <p>Master charts, patterns, and indicators</p>
+                        </div>
+                        <div class="edu-card">
+                            <div class="edu-icon"><i class="fas fa-shield-alt"></i></div>
+                            <h3>Risk Management</h3>
+                            <p>Protect your capital with proven strategies</p>
+                        </div>
+                        <div class="edu-card">
+                            <div class="edu-icon"><i class="fas fa-brain"></i></div>
+                            <h3>Psychology</h3>
+                            <p>Develop the mindset of successful traders</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Sidebar -->
+            <div class="sidebar">
+                <!-- Portfolio Summary -->
+                <div class="card">
+                    <div class="card-header">
+                        <h2 class="card-title">Portfolio</h2>
+                    </div>
+                    
+                    <div class="portfolio-stats">
+                        <div class="stat-card">
+                            <div class="stat-label">Total Value</div>
+                            <div class="stat-value" id="portfolioValue">$24,582</div>
+                            <div class="stat-change positive" id="portfolioChange">+2.4%</div>
+                        </div>
+                        <div class="stat-card">
+                            <div class="stat-label">Today's P&L</div>
+                            <div class="stat-value" id="dailyPL">+$342</div>
+                            <div class="stat-change positive">+1.4%</div>
+                        </div>
+                    </div>
+                    
+                    <button class="btn btn-outline" style="width: 100%;">
+                        <i class="fas fa-chart-pie"></i> View Detailed Portfolio
+                    </button>
+                </div>
+
+                <!-- Watchlist -->
+                <div class="card watchlist">
+                    <div class="card-header">
+                        <h2 class="card-title">Watchlist</h2>
+                    </div>
+                    
+                    <div class="watchlist-items" id="watchlistContainer">
+                        <!-- Watchlist items will be populated by JavaScript -->
+                    </div>
+                </div>
+
+                <!-- News Feed -->
+                <div class="card">
+                    <div class="card-header">
+                        <h2 class="card-title">Market News</h2>
+                    </div>
+                    
+                    <div class="news-feed" id="newsContainer">
+                        <!-- News items will be populated by JavaScript -->
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Community Section -->
+        <div class="card">
+            <div class="card-header">
+                <h2 class="card-title">Top Traders</h2>
+            </div>
+            
+            <div class="community-grid">
+                <div class="user-card">
+                    <div class="user-avatar">NT</div>
+                    <div class="user-info">
+                        <h3>nicky_tradess</h3>
+                        <p>Pro Trader • 2.4K Followers</p>
+                        <div class="user-stats">
+                            <span class="positive">+24.3% ROI</span> this month
+                        </div>
+                    </div>
+                    <button class="btn btn-outline follow-btn">Follow</button>
+                </div>
+                <div class="user-card">
+                    <div class="user-avatar">JS</div>
+                    <div class="user-info">
+                        <h3>jason_scalps</h3>
+                        <p>Swing Trader • 1.8K Followers</p>
+                        <div class="user-stats">
+                            <span class="positive">+18.7% ROI</span> this month
+                        </div>
+                    </div>
+                    <button class="btn btn-outline follow-btn">Follow</button>
+                </div>
+                <div class="user-card">
+                    <div class="user-avatar">TA</div>
+                    <div class="user-info">
+                        <h3>trading_amy</h3>
+                        <p>Analyst • 3.1K Followers</p>
+                        <div class="user-stats">
+                            <span class="positive">+32.1% ROI</span> this month
+                        </div>
+                    </div>
+                    <button class="btn btn-primary follow-btn">Following</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Mobile Navigation -->
+    <nav class="mobile-nav">
+        <a href="#" class="mobile-nav-item active">
+            <i class="fas fa-home"></i>
+            <span>Home</span>
+        </a>
+        <a href="#" class="mobile-nav-item">
+            <i class="fas fa-chart-line"></i>
+            <span>Markets</span>
+        </a>
+        <a href="#" class="mobile-nav-item">
+            <i class="fas fa-wallet"></i>
+            <span>Portfolio</span>
+        </a>
+        <a href="#" class="mobile-nav-item">
+            <i class="fas fa-robot"></i>
+            <span>AI Tools</span>
+        </a>
+        <a href="#" class="mobile-nav-item">
+            <i class="fas fa-user"></i>
+            <span>Profile</span>
+        </a>
+    </nav>
+
+    <script src="app.js"></script>
+</body>
+</html>
